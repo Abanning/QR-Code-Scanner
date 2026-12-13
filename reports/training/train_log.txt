@@ -1,0 +1,10 @@
+logistic regression: {'model': 'logistic_regression', 'val_recall_at_5pct_fa': 0.4853, 'threshold': 0.5947614324735867}
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+W0000 00:00:1796972468.941985      11 cpu_allocator_impl.cc:174] Allocation of 46847944 exceeds 10% of free system memory.
+W0000 00:00:1796972469.712361      11 cpu_allocator_impl.cc:174] Allocation of 11678568 exceeds 10% of free system memory.
+W0000 00:00:1796972487.025835      11 cpu_allocator_impl.cc:174] Allocation of 11678568 exceeds 10% of free system memory.
+{'model': 'mlp_trial_1', 'units': 128, 'layers': 2, 'dropout': 0.0, 'lr': 0.001, 'batch': 1024, 'epochs_run': 30, 'best_epoch': 27, 'val_recall_at_5pct_fa': 0.5911, 'threshold': 0.6030660271644592, 'seconds': 18}
+W0000 00:00:1796972487.115951      11 cpu_allocator_impl.cc:174] Allocation of 46847944 exceeds 10% of free system memory.
+W0000 00:00:1796972496.523544      11 cpu_allocator_impl.cc:174] Allocation of 11678568 exceeds 10% of free system memory.
+{'model': 'mlp_trial_2', 'units': 64, 'layers': 1, 'dropout': 0.0, 'lr': 0.003, 'batch': 1024, 'epochs_run': 30, 'best_epoch': 30, 'val_recall_at_5pct_fa': 0.5834, 'threshold': 0.6244311332702637, 'seconds': 9}
+{'model': 'mlp_trial_3', 'units': 128, 'layers': 2, 'dropout': 0.4, 'lr': 0.001, 'batch': 256, 'epochs_run': 27, 'best_epoch': 24, 'val_recall_at_5pct_fa': 0.5926, 'threshold': 0.5640268921852112, 'seconds': 50}
