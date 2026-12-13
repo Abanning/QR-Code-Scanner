@@ -31,6 +31,18 @@ def split_url(url):
     return host, path
 
 
+def query_of(url):
+    """The raw query string (without '?'), parsed exactly as split_url parses the link. Used only by
+    the exact-match blocklist; the model never sees the query."""
+    s = str(url).strip()
+    if not SCHEME_RE.match(s):
+        s = "http://" + s
+    try:
+        return urlsplit(s).query
+    except ValueError:
+        return ""
+
+
 def normalize(url):
     hp = split_url(url)
     return None if hp is None else hp[0] + hp[1]

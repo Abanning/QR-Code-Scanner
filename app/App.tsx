@@ -1,14 +1,18 @@
 import { useEffect, useRef, useState } from 'react';
-import { Alert, Linking, Pressable, SafeAreaView, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
+import { Alert, Linking, Platform, Pressable, SafeAreaView, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import * as ImagePicker from 'expo-image-picker';
 import * as Clipboard from 'expo-clipboard';
 import { scanFromURLAsync } from 'expo-camera';
 import { analyze, type Analysis } from './src/core/analyze';
-import { addLog, getAutoOpen, getLog, setAutoOpen, type LogEntry } from './src/storage';
+import { revealDestination } from './src/core/reveal';
+import type { PreviewResult } from './src/core/previewPolicy';
+import { BLOCKLIST_INFO } from './src/core/blocklist';
+import { addLog, clearLog, getAutoOpen, getLog, setAutoOpen, type LogEntry } from './src/storage';
 import { ScanScreen } from './src/ui/ScanScreen';
 import { VerdictSheet } from './src/ui/VerdictSheet';
-import { C } from './src/ui/theme';
+import { PreviewScreen } from './src/ui/PreviewScreen';
+import { C, VERDICT_COLOR } from './src/ui/theme';
 
 export default function App() {
   const [screen, setScreen] = useState<'home' | 'scan'>('home');
@@ -16,6 +20,9 @@ export default function App() {
   const [autoOpen, setAuto] = useState(false);
   const [log, setLog] = useState<LogEntry[]>([]);
   const [pasted, setPasted] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [revealError, setRevealError] = useState<string | undefined>();
+  const [preview, setPreview] = useState<Analysis | null>(null);
   // The camera keeps reporting the same code while it is in frame, so ignore a repeat of the
   // last code for 3 seconds after its verdict sheet closes.
   const lastScan = useRef<{ data: string; until: number }>({ data: '', until: 0 });
@@ -23,7 +30,7 @@ export default function App() {
   useEffect(() => { getAutoOpen().then(setAuto); getLog().then(setLog); }, []);
 
   const record = async (a: Analysis, action: string) => {
-    await addLog({ time: new Date().toISOString(), label: a.displayHost ?? a.kind, verdict: a.verdict, action });
+    await addLog({ time: new Date().toISOString(), label: a.regDomain ?? a.displayHost ?? a.kind, verdict: a.verdict, action });
     setLog(await getLog());
   };
 
@@ -34,6 +41,7 @@ export default function App() {
       Linking.openURL(a.openUrl).catch(() => Alert.alert('Could not open', a.openUrl));
       return;
     }
+    setRevealError(undefined);
     setResult(a);
   };
 
@@ -55,14 +63,44 @@ export default function App() {
   const closeSheet = async (action: string) => {
     if (result) await record(result, action);
     lastScan.current = { data: lastScan.current.data, until: Date.now() + 3000 };
+    setRevealError(undefined);
     setResult(null);
   };
+  // Opt-in: ask the link service where a hidden link goes (headers only), then re-check that address.
+  const reveal = async () => {
+    if (!result) return;
+    if (Platform.OS === 'web') return setRevealError('Reveal destination needs the phone app: browsers do not let one site read where another site redirects.');
+    setBusy(true); setRevealError(undefined);
+    const r = await revealDestination(result);
+    setBusy(false);
+    if (r.analysis) { await record(result, 'revealed destination'); setResult(r.analysis); }
+    else setRevealError(r.error);
+  };
+  const startPreview = () => { if (result) { setPreview(result); setResult(null); setRevealError(undefined); } };
+  // The log shows what the preview found, not the first check (a "safe" link can turn out to be blocked).
+  const OUTCOME_VERDICT = { clean: 'safe', warn: 'warn', block: 'block', unreachable: 'hidden' } as const;
+  const closePreview = async (action: string, r?: PreviewResult) => {
+    if (preview) await record(r ? { ...preview, verdict: OUTCOME_VERDICT[r.outcome] } : preview, action);
+    lastScan.current = { data: lastScan.current.data, until: Date.now() + 3000 };
+    setPreview(null);
+  };
+  const sheet = <VerdictSheet analysis={result} busy={busy} revealError={revealError} onClose={closeSheet}
+    onAlwaysOpen={() => toggleAuto(true)} onReveal={reveal} onPreview={startPreview} />;
   const toggleAuto = async (v: boolean) => { setAuto(v); await setAutoOpen(v); };
+  // Delete the on-phone history after a confirmation. (Alert has no buttons in a browser, so the web build uses confirm.)
+  const clearHistory = () => {
+    const wipe = async () => { await clearLog(); setLog(await getLog()); };
+    const msg = `Delete all ${log.length} saved checks from this phone? This cannot be undone.`;
+    if (Platform.OS === 'web') { if (globalThis.confirm?.(msg)) void wipe(); return; }
+    Alert.alert('Clear history?', msg, [{ text: 'Cancel', style: 'cancel' }, { text: 'Clear', style: 'destructive', onPress: () => void wipe() }]);
+  };
+
+  if (preview) return <PreviewScreen analysis={preview} onClose={closePreview} />;
 
   if (screen === 'scan') {
     return (<>
       <ScanScreen paused={!!result} onScanned={onCameraScan} onBack={() => setScreen('home')} />
-      <VerdictSheet analysis={result} onClose={closeSheet} onAlwaysOpen={() => toggleAuto(true)} />
+      {sheet}
     </>);
   }
 
@@ -71,7 +109,8 @@ export default function App() {
       <StatusBar style="light" />
       <ScrollView contentContainerStyle={s.page} keyboardShouldPersistTaps="handled">
         <Text style={s.title}>QR Shield</Text>
-        <Text style={s.sub}>Checks a QR code before you open it. Everything runs on this phone.</Text>
+        <Text style={s.sub}>Checks a QR code before you open it. Everything runs on this phone unless you choose to reveal or preview a link.</Text>
+        <Text style={s.dim}>Blocklist: {String(BLOCKLIST_INFO.count).replace(/\B(?=(\d{3})+(?!\d))/g, ",")} reported links, updated {BLOCKLIST_INFO.created}</Text>
 
         <Pressable style={[s.big, { backgroundColor: C.accent }]} onPress={() => setScreen('scan')}><Text style={s.bigText}>Scan a QR code</Text></Pressable>
         <Pressable style={[s.big, s.outline]} onPress={uploadImage}><Text style={s.bigText}>Check a QR image</Text></Pressable>
@@ -94,17 +133,20 @@ export default function App() {
           <Switch value={autoOpen} onValueChange={toggleAuto} />
         </View>
 
-        <Text style={[s.label, { marginTop: 8 }]}>Recent checks</Text>
+        <View style={[s.row, { justifyContent: 'space-between', marginTop: 8 }]}>
+          <Text style={s.label}>Recent checks</Text>
+          {log.length > 0 && <Pressable accessibilityRole="button" onPress={clearHistory} hitSlop={10}><Text style={s.clear}>Clear history</Text></Pressable>}
+        </View>
         {log.length === 0 && <Text style={s.dim}>Nothing scanned yet.</Text>}
         {log.slice(0, 10).map((e, i) => (
           <View key={i} style={s.logRow}>
-            <View style={[s.dot, { backgroundColor: (C as any)[e.verdict] ?? C.dim }]} />
+            <View style={[s.dot, { backgroundColor: VERDICT_COLOR[e.verdict] ?? C.dim }]} />
             <Text style={s.logText} numberOfLines={1}>{e.label}</Text>
             <Text style={s.dim}>{e.action}</Text>
           </View>
         ))}
       </ScrollView>
-      <VerdictSheet analysis={result} onClose={closeSheet} onAlwaysOpen={() => toggleAuto(true)} />
+      {sheet}
     </SafeAreaView>
   );
 }
@@ -127,4 +169,5 @@ const s = StyleSheet.create({
   logRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 6, borderBottomWidth: 1, borderBottomColor: C.border },
   dot: { width: 10, height: 10, borderRadius: 5 },
   logText: { color: C.text, flex: 1 },
+  clear: { color: C.accent, fontSize: 14 },
 });

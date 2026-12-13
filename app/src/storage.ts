@@ -17,3 +17,7 @@ export async function getLog(): Promise<LogEntry[]> {
 export async function addLog(e: LogEntry) {
   try { const log = await getLog(); await AsyncStorage.setItem(LOG, JSON.stringify([e, ...log].slice(0, 50))); } catch {}
 }
+/** Deletes the whole decision log. The auto-open setting is kept. */
+export async function clearLog() {
+  try { await AsyncStorage.removeItem(LOG); } catch {}
+}
