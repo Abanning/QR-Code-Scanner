@@ -1,0 +1,13 @@
+source,is_malicious,rows,unique_domains,urls_per_domain
+kaggle_urls,0,316254,81879,3.86
+kaggle_urls,1,316254,89459,3.54
+legitphish,0,37540,36556,1.03
+legitphish,1,63678,1552,41.03
+openphish,1,300,80,3.75
+phishtank,1,42260,5280,8.0
+phiusiil,0,134850,132117,1.02
+phiusiil,1,100945,43356,2.33
+phreshphish,0,367989,122856,3.0
+phreshphish,1,298326,63843,4.67
+urlphish,0,100000,86527,1.16
+urlphish,1,16600,4343,3.82

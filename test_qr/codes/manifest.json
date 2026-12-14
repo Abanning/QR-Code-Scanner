@@ -1,0 +1,999 @@
+{
+ "source": "test_codes_checked.json",
+ "codes": [
+  {
+   "n": 1,
+   "file": "01_block_script_link.png",
+   "group": 0,
+   "group_name": "Blocked",
+   "title": "Script link",
+   "payload": "javascript:alert('test')",
+   "tests": "javascript: scheme (sheet v1 #08)",
+   "expected_verdict": "block",
+   "expected_reg_domain": null,
+   "expected_reasons": [
+    "Blocked: \"javascript:\" links can run code or open local files."
+   ],
+   "model_score": null
+  },
+  {
+   "n": 2,
+   "file": "02_block_script_link_in_capitals.png",
+   "group": 0,
+   "group_name": "Blocked",
+   "title": "Script link in capitals",
+   "payload": "JAVASCRIPT:alert(1)",
+   "tests": "Scheme check ignores letter case",
+   "expected_verdict": "block",
+   "expected_reg_domain": null,
+   "expected_reasons": [
+    "Blocked: \"javascript:\" links can run code or open local files."
+   ],
+   "model_score": null
+  },
+  {
+   "n": 3,
+   "file": "03_block_script_link_after_spaces.png",
+   "group": 0,
+   "group_name": "Blocked",
+   "title": "Script link after spaces",
+   "payload": "   javascript:alert(1)",
+   "tests": "Leading spaces are trimmed before checks",
+   "expected_verdict": "block",
+   "expected_reg_domain": null,
+   "expected_reasons": [
+    "Blocked: \"javascript:\" links can run code or open local files."
+   ],
+   "model_score": null
+  },
+  {
+   "n": 4,
+   "file": "04_block_web_page_hidden_in_the_code.png",
+   "group": 0,
+   "group_name": "Blocked",
+   "title": "Web page hidden in the code",
+   "payload": "data:text/html;base64,PHNjcmlwdD5hbGVydCgxKTwvc2NyaXB0Pg==",
+   "tests": "data: scheme carries a whole page",
+   "expected_verdict": "block",
+   "expected_reg_domain": null,
+   "expected_reasons": [
+    "Blocked: \"data:\" links can run code or open local files."
+   ],
+   "model_score": null
+  },
+  {
+   "n": 5,
+   "file": "05_block_local_file.png",
+   "group": 0,
+   "group_name": "Blocked",
+   "title": "Local file",
+   "payload": "file:///etc/passwd",
+   "tests": "file: scheme reads the phone's files",
+   "expected_verdict": "block",
+   "expected_reg_domain": null,
+   "expected_reasons": [
+    "Blocked: \"file:\" links can run code or open local files."
+   ],
+   "model_score": null
+  },
+  {
+   "n": 6,
+   "file": "06_block_vbscript_link.png",
+   "group": 0,
+   "group_name": "Blocked",
+   "title": "VBScript link",
+   "payload": "vbscript:msgbox(\"test\")",
+   "tests": "Old script scheme",
+   "expected_verdict": "block",
+   "expected_reg_domain": null,
+   "expected_reasons": [
+    "Blocked: \"vbscript:\" links can run code or open local files."
+   ],
+   "model_score": null
+  },
+  {
+   "n": 7,
+   "file": "07_block_android_intent.png",
+   "group": 0,
+   "group_name": "Blocked",
+   "title": "Android intent",
+   "payload": "intent://scan/#Intent;scheme=zxing;package=com.example.fake;end",
+   "tests": "intent: launches an Android app directly",
+   "expected_verdict": "block",
+   "expected_reg_domain": null,
+   "expected_reasons": [
+    "Blocked: \"intent:\" links can run code or open local files."
+   ],
+   "model_score": null
+  },
+  {
+   "n": 8,
+   "file": "08_block_other_app.png",
+   "group": 0,
+   "group_name": "Blocked",
+   "title": "Other app",
+   "payload": "myapp://transfer?amount=100",
+   "tests": "Unknown app scheme (sheet v1 #09)",
+   "expected_verdict": "block",
+   "expected_reg_domain": null,
+   "expected_reasons": [
+    "Blocked: this code opens another app (\"myapp://\"), which this scanner cannot check."
+   ],
+   "model_score": null
+  },
+  {
+   "n": 9,
+   "file": "09_block_blob_link.png",
+   "group": 0,
+   "group_name": "Blocked",
+   "title": "Blob link",
+   "payload": "blob:https://example.com/550e8400-e29b-41d4-a716-446655440000",
+   "tests": "blob: scheme",
+   "expected_verdict": "block",
+   "expected_reg_domain": null,
+   "expected_reasons": [
+    "Blocked: \"blob:\" links can run code or open local files."
+   ],
+   "model_score": null
+  },
+  {
+   "n": 10,
+   "file": "10_block_broken_link.png",
+   "group": 0,
+   "group_name": "Blocked",
+   "title": "Broken link",
+   "payload": "https://",
+   "tests": "Malformed link cannot be checked",
+   "expected_verdict": "block",
+   "expected_reg_domain": null,
+   "expected_reasons": [
+    "The link is malformed and cannot be checked."
+   ],
+   "model_score": null
+  },
+  {
+   "n": 11,
+   "file": "11_warn_fake_bank_sign_in.png",
+   "group": 1,
+   "group_name": "Be careful: phishing patterns",
+   "title": "Fake bank sign-in",
+   "payload": "http://paypal-secure-login.example/verify/account",
+   "tests": "Model: brand and bait words in the host (sheet v1 #04)",
+   "expected_verdict": "warn",
+   "expected_reg_domain": "paypal-secure-login.example",
+   "expected_reasons": [
+    "The model rates this address as likely phishing or malicious."
+   ],
+   "model_score": 0.9750894750833908
+  },
+  {
+   "n": 12,
+   "file": "12_warn_raw_ip_address.png",
+   "group": 1,
+   "group_name": "Be careful: phishing patterns",
+   "title": "Raw IP address",
+   "payload": "http://192.0.2.15/admin/login.php",
+   "tests": "IP host rule (sheet v1 #05)",
+   "expected_verdict": "warn",
+   "expected_reg_domain": "192.0.2.15",
+   "expected_reasons": [
+    "The model rates this address as likely phishing or malicious.",
+    "Uses a raw IP address instead of a website name."
+   ],
+   "model_score": 0.9999844530522195
+  },
+  {
+   "n": 13,
+   "file": "13_warn_ip_address_and_odd_port.png",
+   "group": 1,
+   "group_name": "Be careful: phishing patterns",
+   "title": "IP address and odd port",
+   "payload": "http://192.0.2.15:8080/login",
+   "tests": "IP rule plus unusual-port note",
+   "expected_verdict": "warn",
+   "expected_reg_domain": "192.0.2.15",
+   "expected_reasons": [
+    "The model rates this address as likely phishing or malicious.",
+    "Uses a raw IP address instead of a website name."
+   ],
+   "model_score": 0.9999909735631367
+  },
+  {
+   "n": 14,
+   "file": "14_warn_real_site_hidden_forward.png",
+   "group": 1,
+   "group_name": "Be careful: phishing patterns",
+   "title": "Real site, hidden forward",
+   "payload": "https://www.uw.edu/r?url=https://evil.example/login",
+   "tests": "Redirect parameter on a trusted-looking site (sheet v1 #06)",
+   "expected_verdict": "warn",
+   "expected_reg_domain": "uw.edu",
+   "expected_reasons": [
+    "Forwards you to another web address hidden in the link."
+   ],
+   "model_score": 0.10926339037554757
+  },
+  {
+   "n": 15,
+   "file": "15_warn_forward_via_redirect_uri.png",
+   "group": 1,
+   "group_name": "Be careful: phishing patterns",
+   "title": "Forward via redirect_uri",
+   "payload": "https://evil.example/login?redirect_uri=https://www.uw.edu/",
+   "tests": "redirect_uri parameter",
+   "expected_verdict": "warn",
+   "expected_reg_domain": "evil.example",
+   "expected_reasons": [
+    "The model rates this address as likely phishing or malicious.",
+    "Forwards you to another web address hidden in the link."
+   ],
+   "model_score": 0.7523051888369638
+  },
+  {
+   "n": 16,
+   "file": "16_warn_app_download.png",
+   "group": 1,
+   "group_name": "Be careful: phishing patterns",
+   "title": "App download",
+   "payload": "https://wallet-recover.example/download/app.apk",
+   "tests": "Download extension rule (sheet v1 #07)",
+   "expected_verdict": "warn",
+   "expected_reg_domain": "wallet-recover.example",
+   "expected_reasons": [
+    "The model rates this address as likely phishing or malicious.",
+    "Downloads a file or app instead of opening a page."
+   ],
+   "model_score": 0.9999978339387205
+  },
+  {
+   "n": 17,
+   "file": "17_warn_program_download.png",
+   "group": 1,
+   "group_name": "Be careful: phishing patterns",
+   "title": "Program download",
+   "payload": "https://update-chrome.example/ChromeSetup.exe",
+   "tests": "Download extension rule, .exe",
+   "expected_verdict": "warn",
+   "expected_reg_domain": "update-chrome.example",
+   "expected_reasons": [
+    "The model rates this address as likely phishing or malicious.",
+    "Downloads a file or app instead of opening a page."
+   ],
+   "model_score": 0.9999953976448848
+  },
+  {
+   "n": 18,
+   "file": "18_warn_the_trick.png",
+   "group": 1,
+   "group_name": "Be careful: phishing patterns",
+   "title": "The @ trick",
+   "payload": "https://accounts.google.com@login-verify.example/signin",
+   "tests": "Text before @ is not the site; card shows login-verify.example",
+   "expected_verdict": "warn",
+   "expected_reg_domain": "login-verify.example",
+   "expected_reasons": [
+    "The model rates this address as likely phishing or malicious.",
+    "Contains \"@\" before the web address, a trick to disguise the real site."
+   ],
+   "model_score": 0.9791774703064848
+  },
+  {
+   "n": 19,
+   "file": "19_warn_brand_in_the_subdomain.png",
+   "group": 1,
+   "group_name": "Be careful: phishing patterns",
+   "title": "Brand in the subdomain",
+   "payload": "https://paypal.com.account-verify.example/signin",
+   "tests": "Domain-first display; model flags it",
+   "expected_verdict": "warn",
+   "expected_reg_domain": "paypal.com.account-verify.example",
+   "expected_reasons": [
+    "The model rates this address as likely phishing or malicious."
+   ],
+   "model_score": 0.7248436829085892
+  },
+  {
+   "n": 20,
+   "file": "20_warn_microsoft_lookalike.png",
+   "group": 1,
+   "group_name": "Be careful: phishing patterns",
+   "title": "Microsoft lookalike",
+   "payload": "https://login-microsoftonline.example/common/oauth2/authorize",
+   "tests": "Not the trusted login.microsoftonline.com",
+   "expected_verdict": "warn",
+   "expected_reg_domain": "login-microsoftonline.example",
+   "expected_reasons": [
+    "The model rates this address as likely phishing or malicious."
+   ],
+   "model_score": 0.9572832607709428
+  },
+  {
+   "n": 21,
+   "file": "21_warn_look_alike_characters.png",
+   "group": 1,
+   "group_name": "Be careful: phishing patterns",
+   "title": "Look-alike characters",
+   "payload": "https://xn--pple-43d.example/login",
+   "tests": "Punycode host (Cyrillic a in apple)",
+   "expected_verdict": "warn",
+   "expected_reg_domain": "xn--pple-43d.example",
+   "expected_reasons": [
+    "The model rates this address as likely phishing or malicious.",
+    "The web address uses look-alike or non-English characters."
+   ],
+   "model_score": 0.7261915908514054
+  },
+  {
+   "n": 22,
+   "file": "22_warn_bank_verification_page.png",
+   "group": 1,
+   "group_name": "Be careful: phishing patterns",
+   "title": "Bank verification page",
+   "payload": "https://secure-login.bank.example/verify-account",
+   "tests": "Model on bait words; same name as the test server's redirect target",
+   "expected_verdict": "warn",
+   "expected_reg_domain": "secure-login.bank.example",
+   "expected_reasons": [
+    "The model rates this address as likely phishing or malicious."
+   ],
+   "model_score": 0.772117019733622
+  },
+  {
+   "n": 23,
+   "file": "23_warn_email_in_the_link.png",
+   "group": 1,
+   "group_name": "Be careful: phishing patterns",
+   "title": "Email in the link",
+   "payload": "https://shop.example/order?email=alex%40example.com",
+   "tests": "Email address in the query (targeted phishing)",
+   "expected_verdict": "warn",
+   "expected_reg_domain": "shop.example",
+   "expected_reasons": [
+    "The model rates this address as likely phishing or malicious.",
+    "The link carries an email address, common in targeted phishing."
+   ],
+   "model_score": 0.6927736990291045
+  },
+  {
+   "n": 24,
+   "file": "24_warn_short_link_with_a_forward.png",
+   "group": 1,
+   "group_name": "Be careful: phishing patterns",
+   "title": "Short link with a forward",
+   "payload": "https://bit.ly/4iolti8?r=qr&url=https://evil.example/",
+   "tests": "A warning rule beats Destination hidden",
+   "expected_verdict": "warn",
+   "expected_reg_domain": "bit.ly",
+   "expected_reasons": [
+    "Bitly short link: the real destination is hidden until you reveal it.",
+    "Forwards you to another web address hidden in the link."
+   ],
+   "model_score": null
+  },
+  {
+   "n": 25,
+   "file": "25_warn_two_factor_setup.png",
+   "group": 1,
+   "group_name": "Be careful: phishing patterns",
+   "title": "Two-factor setup",
+   "payload": "otpauth://totp/Example:alex@example.com?secret=JBSWY3DPEHPK3PXP&issuer=Example",
+   "tests": "Authenticator codes (sheet v1 #11)",
+   "expected_verdict": "warn",
+   "expected_reg_domain": null,
+   "expected_reasons": [
+    "This adds a two-factor login code to an authenticator. Only scan it on the website of the account you are setting up."
+   ],
+   "model_score": null
+  },
+  {
+   "n": 26,
+   "file": "26_warn_crypto_payment.png",
+   "group": 1,
+   "group_name": "Be careful: phishing patterns",
+   "title": "Crypto payment",
+   "payload": "bitcoin:bc1qexampleaddressdonotpay?amount=0.01",
+   "tests": "Irreversible payment request (placeholder address)",
+   "expected_verdict": "warn",
+   "expected_reg_domain": null,
+   "expected_reasons": [
+    "Cryptocurrency payment request. Payments cannot be reversed; check the full address with the person you are paying."
+   ],
+   "model_score": null
+  },
+  {
+   "n": 27,
+   "file": "27_safe_uw_lookalike.png",
+   "group": 2,
+   "group_name": "Missed: harmful but Looks safe",
+   "title": "UW lookalike",
+   "payload": "https://www.uw.edu.netid-verify.example/login",
+   "tests": "uw.edu is only a prefix; model 0.49, under the line. With a real ending like .com the card would show netid-verify.com large",
+   "expected_verdict": "safe",
+   "expected_reg_domain": "uw.edu.netid-verify.example",
+   "expected_reasons": [],
+   "model_score": 0.490136111010249
+  },
+  {
+   "n": 28,
+   "file": "28_safe_fake_parking_ticket_payment.png",
+   "group": 2,
+   "group_name": "Missed: harmful but Looks safe",
+   "title": "Fake parking-ticket payment",
+   "payload": "https://citations.example/pay-ticket",
+   "tests": "A classic quishing scam; model 0.37, no rule fires",
+   "expected_verdict": "safe",
+   "expected_reg_domain": "citations.example",
+   "expected_reasons": [],
+   "model_score": 0.3654734264274966
+  },
+  {
+   "n": 29,
+   "file": "29_warn_youtube_channel.png",
+   "group": 3,
+   "group_name": "Be careful: harmless but flagged",
+   "title": "YouTube channel",
+   "payload": "https://www.youtube.com/channel/UCqwh9TN9F1zoHQxHl5bqHTg",
+   "tests": "Round 2 false alarm (model)",
+   "expected_verdict": "warn",
+   "expected_reg_domain": "youtube.com",
+   "expected_reasons": [
+    "The model rates this address as likely phishing or malicious."
+   ],
+   "model_score": 0.60080884716008
+  },
+  {
+   "n": 30,
+   "file": "30_warn_sega_shop.png",
+   "group": 3,
+   "group_name": "Be careful: harmless but flagged",
+   "title": "Sega shop",
+   "payload": "https://shop.sega.com",
+   "tests": "Round 2 false alarm (model)",
+   "expected_verdict": "warn",
+   "expected_reg_domain": "sega.com",
+   "expected_reasons": [
+    "The model rates this address as likely phishing or malicious."
+   ],
+   "model_score": 0.6267954198563402
+  },
+  {
+   "n": 31,
+   "file": "31_warn_headphone_manual.png",
+   "group": 3,
+   "group_name": "Be careful: harmless but flagged",
+   "title": "Headphone manual",
+   "payload": "https://support.sennheiser-hearing.com/hc/articles/34240322813341-Momentum-5-Wireless",
+   "tests": "Round 2 false alarm (model)",
+   "expected_verdict": "warn",
+   "expected_reg_domain": "sennheiser-hearing.com",
+   "expected_reasons": [
+    "The model rates this address as likely phishing or malicious."
+   ],
+   "model_score": 0.6693070950685838
+  },
+  {
+   "n": 32,
+   "file": "32_warn_instagram_f1.png",
+   "group": 3,
+   "group_name": "Be careful: harmless but flagged",
+   "title": "Instagram F1",
+   "payload": "https://www.instagram.com/f1/",
+   "tests": "Round 1 false alarm (model)",
+   "expected_verdict": "warn",
+   "expected_reg_domain": "instagram.com",
+   "expected_reasons": [
+    "The model rates this address as likely phishing or malicious."
+   ],
+   "model_score": 0.7753067325492307
+  },
+  {
+   "n": 33,
+   "file": "33_warn_real_google_sign_in.png",
+   "group": 3,
+   "group_name": "Be careful: harmless but flagged",
+   "title": "Real Google sign-in",
+   "payload": "https://accounts.google.com/ServiceLogin?continue=https://mail.google.com/mail/",
+   "tests": "Card warns on continue=; Safe preview should end Looks safe (trusted sign-in)",
+   "expected_verdict": "warn",
+   "expected_reg_domain": "google.com",
+   "expected_reasons": [
+    "Forwards you to another web address hidden in the link."
+   ],
+   "model_score": 0.13594717402962272
+  },
+  {
+   "n": 34,
+   "file": "34_warn_outlook.png",
+   "group": 3,
+   "group_name": "Be careful: harmless but flagged",
+   "title": "Outlook",
+   "payload": "https://outlook.office.com/mail/",
+   "tests": "Model false alarm on a real Microsoft page",
+   "expected_verdict": "warn",
+   "expected_reg_domain": "office.com",
+   "expected_reasons": [
+    "The model rates this address as likely phishing or malicious."
+   ],
+   "model_score": 0.5916642494180375
+  },
+  {
+   "n": 35,
+   "file": "35_hidden_bitly.png",
+   "group": 4,
+   "group_name": "Destination hidden",
+   "title": "Bitly",
+   "payload": "https://bit.ly/4iolti8?r=qr",
+   "tests": "Shortener, event poster",
+   "expected_verdict": "hidden",
+   "expected_reg_domain": "bit.ly",
+   "expected_reasons": [
+    "Bitly short link: the real destination is hidden until you reveal it."
+   ],
+   "model_score": null
+  },
+  {
+   "n": 36,
+   "file": "36_hidden_bitly_no_https_capitals.png",
+   "group": 4,
+   "group_name": "Destination hidden",
+   "title": "Bitly, no https, capitals",
+   "payload": "BIT.LY/4iolti8",
+   "tests": "Host matching ignores case; a missing scheme is added",
+   "expected_verdict": "hidden",
+   "expected_reg_domain": "bit.ly",
+   "expected_reasons": [
+    "Bitly short link: the real destination is hidden until you reveal it."
+   ],
+   "model_score": null
+  },
+  {
+   "n": 37,
+   "file": "37_hidden_tinyurl.png",
+   "group": 4,
+   "group_name": "Destination hidden",
+   "title": "TinyURL",
+   "payload": "https://tinyurl.com/hxcosplay",
+   "tests": "Shortener, campus poster",
+   "expected_verdict": "hidden",
+   "expected_reg_domain": "tinyurl.com",
+   "expected_reasons": [
+    "TinyURL short link: the real destination is hidden until you reveal it."
+   ],
+   "model_score": null
+  },
+  {
+   "n": 38,
+   "file": "38_hidden_x_t_co.png",
+   "group": 4,
+   "group_name": "Destination hidden",
+   "title": "X (t.co)",
+   "payload": "https://t.co/shrwR4KCpc",
+   "tests": "Shortener, campus poster",
+   "expected_verdict": "hidden",
+   "expected_reg_domain": "t.co",
+   "expected_reasons": [
+    "X (Twitter) short link: the real destination is hidden until you reveal it."
+   ],
+   "model_score": null
+  },
+  {
+   "n": 39,
+   "file": "39_hidden_qr_code_generator.png",
+   "group": 4,
+   "group_name": "Destination hidden",
+   "title": "QR Code Generator",
+   "payload": "https://qrco.de/bckjXd",
+   "tests": "QR generator redirect",
+   "expected_verdict": "hidden",
+   "expected_reg_domain": "qrco.de",
+   "expected_reasons": [
+    "QR Code Generator QR redirect: the code forwards to a destination chosen by its creator."
+   ],
+   "model_score": null
+  },
+  {
+   "n": 40,
+   "file": "40_hidden_qr_link.png",
+   "group": 4,
+   "group_name": "Destination hidden",
+   "title": "qr.link",
+   "payload": "https://qr.link/Xh1sS7",
+   "tests": "QR generator redirect",
+   "expected_verdict": "hidden",
+   "expected_reg_domain": "qr.link",
+   "expected_reasons": [
+    "QR.link QR redirect: the code forwards to a destination chosen by its creator."
+   ],
+   "model_score": null
+  },
+  {
+   "n": 41,
+   "file": "41_hidden_hovqr_to.png",
+   "group": 4,
+   "group_name": "Destination hidden",
+   "title": "hovqr.to",
+   "payload": "https://hovqr.to/162b8ea4",
+   "tests": "QR generator redirect",
+   "expected_verdict": "hidden",
+   "expected_reg_domain": "hovqr.to",
+   "expected_reasons": [
+    "Hovercode QR redirect: the code forwards to a destination chosen by its creator."
+   ],
+   "model_score": null
+  },
+  {
+   "n": 42,
+   "file": "42_hidden_branch_app_link.png",
+   "group": 4,
+   "group_name": "Destination hidden",
+   "title": "Branch app link",
+   "payload": "https://unzb4.app.link/IcGrUcpxrAb",
+   "tests": "Deep link, restaurant packaging",
+   "expected_verdict": "hidden",
+   "expected_reg_domain": "app.link",
+   "expected_reasons": [
+    "Branch app link: it forwards to an app store or a web page chosen by its creator."
+   ],
+   "model_score": null
+  },
+  {
+   "n": 43,
+   "file": "43_hidden_appsflyer_onelink.png",
+   "group": 4,
+   "group_name": "Destination hidden",
+   "title": "AppsFlyer OneLink",
+   "payload": "https://nikke.onelink.me/cCNP/AX25QRDL?af_qr=true",
+   "tests": "Deep link, event poster",
+   "expected_verdict": "hidden",
+   "expected_reg_domain": "onelink.me",
+   "expected_reasons": [
+    "AppsFlyer app link: it forwards to an app store or a web page chosen by its creator."
+   ],
+   "model_score": null
+  },
+  {
+   "n": 44,
+   "file": "44_hidden_google_forms_short_link.png",
+   "group": 4,
+   "group_name": "Destination hidden",
+   "title": "Google Forms short link",
+   "payload": "https://forms.gle/JCk1kB9XPuFZNFxT7",
+   "tests": "Form link, campus poster",
+   "expected_verdict": "hidden",
+   "expected_reg_domain": "forms.gle",
+   "expected_reasons": [
+    "Opens a Google Forms link. Anyone can create these, so check who gave it to you and never enter a password."
+   ],
+   "model_score": null
+  },
+  {
+   "n": 45,
+   "file": "45_hidden_discord_invite.png",
+   "group": 4,
+   "group_name": "Destination hidden",
+   "title": "Discord invite",
+   "payload": "https://discord.gg/JGEw7fd4K5",
+   "tests": "Invite link, event poster",
+   "expected_verdict": "hidden",
+   "expected_reg_domain": "discord.gg",
+   "expected_reasons": [
+    "Opens a Discord link. Anyone can create these, so check who gave it to you and never enter a password."
+   ],
+   "model_score": null
+  },
+  {
+   "n": 46,
+   "file": "46_info_open_wi_fi.png",
+   "group": 5,
+   "group_name": "What this code does",
+   "title": "Open Wi-Fi",
+   "payload": "WIFI:S:Cafe Guest;T:nopass;;",
+   "tests": "Shows the network and warns it is open (sheet v1 #10)",
+   "expected_verdict": "info",
+   "expected_reg_domain": null,
+   "expected_reasons": [
+    "Open Wi-Fi network: anyone nearby can see your traffic."
+   ],
+   "model_score": null
+  },
+  {
+   "n": 47,
+   "file": "47_info_protected_wi_fi.png",
+   "group": 5,
+   "group_name": "What this code does",
+   "title": "Protected Wi-Fi",
+   "payload": "WIFI:T:WPA;S:CoffeeShop;P:example-pass;;",
+   "tests": "Shows network and security",
+   "expected_verdict": "info",
+   "expected_reg_domain": null,
+   "expected_reasons": [],
+   "model_score": null
+  },
+  {
+   "n": 48,
+   "file": "48_info_phone_call.png",
+   "group": 5,
+   "group_name": "What this code does",
+   "title": "Phone call",
+   "payload": "tel:+12065550100",
+   "tests": "Shows the number first (sheet v1 #12)",
+   "expected_verdict": "info",
+   "expected_reg_domain": null,
+   "expected_reasons": [],
+   "model_score": null
+  },
+  {
+   "n": 49,
+   "file": "49_info_text_message.png",
+   "group": 5,
+   "group_name": "What this code does",
+   "title": "Text message",
+   "payload": "sms:+12065550100?body=Hello",
+   "tests": "Shows the number first",
+   "expected_verdict": "info",
+   "expected_reg_domain": null,
+   "expected_reasons": [],
+   "model_score": null
+  },
+  {
+   "n": 50,
+   "file": "50_info_email.png",
+   "group": 5,
+   "group_name": "What this code does",
+   "title": "Email",
+   "payload": "mailto:help@example.com?subject=Order%20question",
+   "tests": "Shows the address",
+   "expected_verdict": "info",
+   "expected_reg_domain": null,
+   "expected_reasons": [],
+   "model_score": null
+  },
+  {
+   "n": 51,
+   "file": "51_info_map_location.png",
+   "group": 5,
+   "group_name": "What this code does",
+   "title": "Map location",
+   "payload": "geo:47.6553,-122.3035",
+   "tests": "Location (UW campus)",
+   "expected_verdict": "info",
+   "expected_reg_domain": null,
+   "expected_reasons": [],
+   "model_score": null
+  },
+  {
+   "n": 52,
+   "file": "52_info_contact_card.png",
+   "group": 5,
+   "group_name": "What this code does",
+   "title": "Contact card",
+   "payload": "BEGIN:VCARD\nVERSION:3.0\nFN:Test Person\nTEL:+12065550100\nEND:VCARD",
+   "tests": "vCard",
+   "expected_verdict": "info",
+   "expected_reg_domain": null,
+   "expected_reasons": [],
+   "model_score": null
+  },
+  {
+   "n": 53,
+   "file": "53_info_contact_card_short_form.png",
+   "group": 5,
+   "group_name": "What this code does",
+   "title": "Contact card, short form",
+   "payload": "MECARD:N:Person,Test;TEL:+12065550100;;",
+   "tests": "MeCard",
+   "expected_verdict": "info",
+   "expected_reg_domain": null,
+   "expected_reasons": [],
+   "model_score": null
+  },
+  {
+   "n": 54,
+   "file": "54_info_plain_text.png",
+   "group": 5,
+   "group_name": "What this code does",
+   "title": "Plain text",
+   "payload": "Table 12 - thank you for visiting!",
+   "tests": "Not a link (sheet v1 #13)",
+   "expected_verdict": "info",
+   "expected_reg_domain": null,
+   "expected_reasons": [],
+   "model_score": null
+  },
+  {
+   "n": 55,
+   "file": "55_info_text_with_a_dot.png",
+   "group": 5,
+   "group_name": "What this code does",
+   "title": "Text with a dot",
+   "payload": "Room 101. Front desk",
+   "tests": "A sentence with a period is not taken for a link",
+   "expected_verdict": "info",
+   "expected_reg_domain": null,
+   "expected_reasons": [],
+   "model_score": null
+  },
+  {
+   "n": 56,
+   "file": "56_safe_university_of_washington.png",
+   "group": 6,
+   "group_name": "Looks safe",
+   "title": "University of Washington",
+   "payload": "https://www.uw.edu/",
+   "tests": "Ordinary page (sheet v1 #01)",
+   "expected_verdict": "safe",
+   "expected_reg_domain": "uw.edu",
+   "expected_reasons": [],
+   "model_score": 0.018830586373231446
+  },
+  {
+   "n": 57,
+   "file": "57_safe_no_https_no_www.png",
+   "group": 6,
+   "group_name": "Looks safe",
+   "title": "No https, no www",
+   "payload": "uw.edu",
+   "tests": "A bare domain is treated as a link",
+   "expected_verdict": "safe",
+   "expected_reg_domain": "uw.edu",
+   "expected_reasons": [],
+   "model_score": 0.018830586373231446
+  },
+  {
+   "n": 58,
+   "file": "58_safe_instagram_profile.png",
+   "group": 6,
+   "group_name": "Looks safe",
+   "title": "Instagram profile",
+   "payload": "https://www.instagram.com/costco/",
+   "tests": "Social profile (sheet v1 #02)",
+   "expected_verdict": "safe",
+   "expected_reg_domain": "instagram.com",
+   "expected_reasons": [],
+   "model_score": 0.41741616883278704
+  },
+  {
+   "n": 59,
+   "file": "59_safe_tracking_parameters.png",
+   "group": 6,
+   "group_name": "Looks safe",
+   "title": "Tracking parameters",
+   "payload": "https://www.ticketmaster.com/broadway?utm_source=qr&utm_medium=print",
+   "tests": "utm_ tags are not a forward (sheet v1 #03)",
+   "expected_verdict": "safe",
+   "expected_reg_domain": "ticketmaster.com",
+   "expected_reasons": [],
+   "model_score": 0.3707839122408562
+  },
+  {
+   "n": 60,
+   "file": "60_safe_wikipedia.png",
+   "group": 6,
+   "group_name": "Looks safe",
+   "title": "Wikipedia",
+   "payload": "https://en.wikipedia.org/wiki/QR_code",
+   "tests": "Ordinary page",
+   "expected_verdict": "safe",
+   "expected_reg_domain": "wikipedia.org",
+   "expected_reasons": [],
+   "model_score": 0.5844960626710493
+  },
+  {
+   "n": 61,
+   "file": "61_safe_national_park_service.png",
+   "group": 6,
+   "group_name": "Looks safe",
+   "title": "National Park Service",
+   "payload": "https://www.nps.gov/olym/index.htm",
+   "tests": "Government page with a file-like path",
+   "expected_verdict": "safe",
+   "expected_reg_domain": "nps.gov",
+   "expected_reasons": [],
+   "model_score": 0.186902460334803
+  },
+  {
+   "n": 62,
+   "file": "62_safe_netflix_title.png",
+   "group": 6,
+   "group_name": "Looks safe",
+   "title": "Netflix title",
+   "payload": "https://www.netflix.com/title/81564905",
+   "tests": "Round 2 harmless link with a number path",
+   "expected_verdict": "safe",
+   "expected_reg_domain": "netflix.com",
+   "expected_reasons": [],
+   "model_score": 0.14380792636545767
+  },
+  {
+   "n": 63,
+   "file": "63_safe_plain_http_page.png",
+   "group": 6,
+   "group_name": "Looks safe",
+   "title": "Plain http page",
+   "payload": "http://www.anime-expo.org/mobile-app/",
+   "tests": "http adds a note, not a warning (round 2)",
+   "expected_verdict": "safe",
+   "expected_reg_domain": "anime-expo.org",
+   "expected_reasons": [],
+   "model_score": 0.22936138605712966
+  },
+  {
+   "n": 64,
+   "file": "64_safe_bing.png",
+   "group": 6,
+   "group_name": "Looks safe",
+   "title": "Bing",
+   "payload": "https://www.bing.com",
+   "tests": "An early blocklist build wrongly blocked bing.com",
+   "expected_verdict": "safe",
+   "expected_reg_domain": "bing.com",
+   "expected_reasons": [],
+   "model_score": 0.17503584876456527
+  },
+  {
+   "n": 65,
+   "file": "65_safe_google_review_page.png",
+   "group": 6,
+   "group_name": "Looks safe",
+   "title": "Google review page",
+   "payload": "https://search.google.com/local/writereview?placeid=ChIJkTtnrYhskFQRuAW_QTilgLQ",
+   "tests": "Your first brunch recording",
+   "expected_verdict": "safe",
+   "expected_reg_domain": "google.com",
+   "expected_reasons": [],
+   "model_score": 0.15996382896276504
+  },
+  {
+   "n": 66,
+   "file": "66_safe_brunch_card_g_page.png",
+   "group": 6,
+   "group_name": "Looks safe",
+   "title": "Brunch card (g.page)",
+   "payload": "https://g.page/r/CbgFv0E4pYC0EAI/review",
+   "tests": "Google short link not on the frozen list; model 0.57, just under 0.59",
+   "expected_verdict": "safe",
+   "expected_reg_domain": "g.page",
+   "expected_reasons": [],
+   "model_score": 0.5729984482533438
+  },
+  {
+   "n": 67,
+   "file": "67_safe_canvas_uw.png",
+   "group": 6,
+   "group_name": "Looks safe",
+   "title": "Canvas (UW)",
+   "payload": "https://canvas.uw.edu/",
+   "tests": "Campus page that needs a UW sign-in",
+   "expected_verdict": "safe",
+   "expected_reg_domain": "uw.edu",
+   "expected_reasons": [],
+   "model_score": 0.056356612823646235
+  },
+  {
+   "n": 68,
+   "file": "68_safe_google_form_full_link.png",
+   "group": 6,
+   "group_name": "Looks safe",
+   "title": "Google Form (full link)",
+   "payload": "https://docs.google.com/forms/d/e/1FAIpQLSePnnvsj7z7xqjoSbVSoyf2jn7KDiyoBcpLGFTb1sOWDnjwdQ/viewform",
+   "tests": "Campus form; platforms anyone can publish on are a blind spot",
+   "expected_verdict": "safe",
+   "expected_reg_domain": "google.com",
+   "expected_reasons": [],
+   "model_score": 0.2516279674744414
+  },
+  {
+   "n": 69,
+   "file": "69_safe_github.png",
+   "group": 6,
+   "group_name": "Looks safe",
+   "title": "GitHub",
+   "payload": "https://github.com/",
+   "tests": "Ordinary page",
+   "expected_verdict": "safe",
+   "expected_reg_domain": "github.com",
+   "expected_reasons": [],
+   "model_score": 0.27299998158006916
+  }
+ ]
+}
