@@ -1,3 +1,0 @@
-# Small tools for the test pages and QR images (scripts/preview_test_server.py, scripts/make_code_files.py).
-# scripts/phone_test.py needs only the standard library. The full pipeline is in requirements.txt.
-qrcode[pil]==8.2
