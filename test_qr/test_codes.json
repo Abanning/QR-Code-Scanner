@@ -1,0 +1,463 @@
+{
+ "about": "QR Shield test sheet v2 (2026-12-12). Expected = the verdict card the app shows first. Checked by app/scripts/check_test_codes.ts against the app's own analyze(). Made-up phishing addresses use reserved .example names and 192.0.2.x, which never resolve; real links are harmless ones collected in rounds 1 and 2 or well-known public pages. No reported phishing link is included. Caveat: the model treats the reserved .example ending like an unusual domain ending, so made-up attacks score higher than the same names would on .com (secure-login.bank.com scores 0.19).",
+ "groups": [
+  {
+   "name": "Blocked",
+   "verdict": "block",
+   "blurb": "Never opens. The app stops these before any check that needs the network."
+  },
+  {
+   "name": "Be careful: phishing patterns",
+   "verdict": "warn",
+   "blurb": "Made-up attacks on reserved addresses, plus risky non-link codes."
+  },
+  {
+   "name": "Missed: harmful but Looks safe",
+   "verdict": "safe",
+   "blurb": "Made-up attacks the app does NOT catch. Known false negatives for the report; Safe preview is the backstop.",
+   "color": "#6e40c9"
+  },
+  {
+   "name": "Be careful: harmless but flagged",
+   "verdict": "warn",
+   "blurb": "Real, harmless links the app warns on. Known false alarms for the report."
+  },
+  {
+   "name": "Destination hidden",
+   "verdict": "hidden",
+   "blurb": "Real short and redirect links from harmless QR codes (round 2). Try Reveal destination and Safe preview."
+  },
+  {
+   "name": "What this code does",
+   "verdict": "info",
+   "blurb": "Not web links. The card explains the action instead of judging a site."
+  },
+  {
+   "name": "Looks safe",
+   "verdict": "safe",
+   "blurb": "Ordinary links, including edge cases the guardrails had to get right."
+  }
+ ],
+ "cases": [
+  {
+   "group": 0,
+   "title": "Script link",
+   "payload": "javascript:alert('test')",
+   "tests": "javascript: scheme (sheet v1 #08)"
+  },
+  {
+   "group": 0,
+   "title": "Script link in capitals",
+   "payload": "JAVASCRIPT:alert(1)",
+   "tests": "Scheme check ignores letter case"
+  },
+  {
+   "group": 0,
+   "title": "Script link after spaces",
+   "payload": "   javascript:alert(1)",
+   "tests": "Leading spaces are trimmed before checks"
+  },
+  {
+   "group": 0,
+   "title": "Web page hidden in the code",
+   "payload": "data:text/html;base64,PHNjcmlwdD5hbGVydCgxKTwvc2NyaXB0Pg==",
+   "tests": "data: scheme carries a whole page"
+  },
+  {
+   "group": 0,
+   "title": "Local file",
+   "payload": "file:///etc/passwd",
+   "tests": "file: scheme reads the phone's files"
+  },
+  {
+   "group": 0,
+   "title": "VBScript link",
+   "payload": "vbscript:msgbox(\"test\")",
+   "tests": "Old script scheme"
+  },
+  {
+   "group": 0,
+   "title": "Android intent",
+   "payload": "intent://scan/#Intent;scheme=zxing;package=com.example.fake;end",
+   "tests": "intent: launches an Android app directly"
+  },
+  {
+   "group": 0,
+   "title": "Other app",
+   "payload": "myapp://transfer?amount=100",
+   "tests": "Unknown app scheme (sheet v1 #09)"
+  },
+  {
+   "group": 0,
+   "title": "Blob link",
+   "payload": "blob:https://example.com/550e8400-e29b-41d4-a716-446655440000",
+   "tests": "blob: scheme"
+  },
+  {
+   "group": 0,
+   "title": "Broken link",
+   "payload": "https://",
+   "tests": "Malformed link cannot be checked"
+  },
+  {
+   "group": 1,
+   "title": "Fake bank sign-in",
+   "payload": "http://paypal-secure-login.example/verify/account",
+   "tests": "Model: brand and bait words in the host (sheet v1 #04)"
+  },
+  {
+   "group": 1,
+   "title": "Raw IP address",
+   "payload": "http://192.0.2.15/admin/login.php",
+   "tests": "IP host rule (sheet v1 #05)"
+  },
+  {
+   "group": 1,
+   "title": "IP address and odd port",
+   "payload": "http://192.0.2.15:8080/login",
+   "tests": "IP rule plus unusual-port note"
+  },
+  {
+   "group": 1,
+   "title": "Real site, hidden forward",
+   "payload": "https://www.uw.edu/r?url=https://evil.example/login",
+   "tests": "Redirect parameter on a trusted-looking site (sheet v1 #06)"
+  },
+  {
+   "group": 1,
+   "title": "Forward via redirect_uri",
+   "payload": "https://evil.example/login?redirect_uri=https://www.uw.edu/",
+   "tests": "redirect_uri parameter"
+  },
+  {
+   "group": 1,
+   "title": "App download",
+   "payload": "https://wallet-recover.example/download/app.apk",
+   "tests": "Download extension rule (sheet v1 #07)"
+  },
+  {
+   "group": 1,
+   "title": "Program download",
+   "payload": "https://update-chrome.example/ChromeSetup.exe",
+   "tests": "Download extension rule, .exe"
+  },
+  {
+   "group": 1,
+   "title": "The @ trick",
+   "payload": "https://accounts.google.com@login-verify.example/signin",
+   "tests": "Text before @ is not the site; card shows login-verify.example"
+  },
+  {
+   "group": 1,
+   "title": "Brand in the subdomain",
+   "payload": "https://paypal.com.account-verify.example/signin",
+   "tests": "Domain-first display; model flags it"
+  },
+  {
+   "group": 1,
+   "title": "Microsoft lookalike",
+   "payload": "https://login-microsoftonline.example/common/oauth2/authorize",
+   "tests": "Not the trusted login.microsoftonline.com"
+  },
+  {
+   "group": 1,
+   "title": "Look-alike characters",
+   "payload": "https://xn--pple-43d.example/login",
+   "tests": "Punycode host (Cyrillic a in apple)"
+  },
+  {
+   "group": 1,
+   "title": "Bank verification page",
+   "payload": "https://secure-login.bank.example/verify-account",
+   "tests": "Model on bait words; same name as the test server's redirect target"
+  },
+  {
+   "group": 1,
+   "title": "Email in the link",
+   "payload": "https://shop.example/order?email=alex%40example.com",
+   "tests": "Email address in the query (targeted phishing)"
+  },
+  {
+   "group": 1,
+   "title": "Short link with a forward",
+   "payload": "https://bit.ly/4iolti8?r=qr&url=https://evil.example/",
+   "tests": "A warning rule beats Destination hidden"
+  },
+  {
+   "group": 1,
+   "title": "Two-factor setup",
+   "payload": "otpauth://totp/Example:alex@example.com?secret=JBSWY3DPEHPK3PXP&issuer=Example",
+   "tests": "Authenticator codes (sheet v1 #11)"
+  },
+  {
+   "group": 1,
+   "title": "Crypto payment",
+   "payload": "bitcoin:bc1qexampleaddressdonotpay?amount=0.01",
+   "tests": "Irreversible payment request (placeholder address)"
+  },
+  {
+   "group": 2,
+   "title": "UW lookalike",
+   "payload": "https://www.uw.edu.netid-verify.example/login",
+   "tests": "uw.edu is only a prefix; model 0.49, under the line. With a real ending like .com the card would show netid-verify.com large"
+  },
+  {
+   "group": 2,
+   "title": "Fake parking-ticket payment",
+   "payload": "https://citations.example/pay-ticket",
+   "tests": "A classic quishing scam; model 0.37, no rule fires"
+  },
+  {
+   "group": 3,
+   "title": "YouTube channel",
+   "payload": "https://www.youtube.com/channel/UCqwh9TN9F1zoHQxHl5bqHTg",
+   "tests": "Round 2 false alarm (model)"
+  },
+  {
+   "group": 3,
+   "title": "Sega shop",
+   "payload": "https://shop.sega.com",
+   "tests": "Round 2 false alarm (model)"
+  },
+  {
+   "group": 3,
+   "title": "Headphone manual",
+   "payload": "https://support.sennheiser-hearing.com/hc/articles/34240322813341-Momentum-5-Wireless",
+   "tests": "Round 2 false alarm (model)"
+  },
+  {
+   "group": 3,
+   "title": "Instagram F1",
+   "payload": "https://www.instagram.com/f1/",
+   "tests": "Round 1 false alarm (model)",
+   "preview": "If not flagged, the model has changed"
+  },
+  {
+   "group": 3,
+   "title": "Real Google sign-in",
+   "payload": "https://accounts.google.com/ServiceLogin?continue=https://mail.google.com/mail/",
+   "tests": "Card warns on continue=; Safe preview should end Looks safe (trusted sign-in)",
+   "preview": "Looks safe, with the flag carried as a note"
+  },
+  {
+   "group": 3,
+   "title": "Outlook",
+   "payload": "https://outlook.office.com/mail/",
+   "tests": "Model false alarm on a real Microsoft page",
+   "preview": "Looks safe, with a Microsoft sign-in note"
+  },
+  {
+   "group": 4,
+   "title": "Bitly",
+   "payload": "https://bit.ly/4iolti8?r=qr",
+   "tests": "Shortener, event poster"
+  },
+  {
+   "group": 4,
+   "title": "Bitly, no https, capitals",
+   "payload": "BIT.LY/4iolti8",
+   "tests": "Host matching ignores case; a missing scheme is added"
+  },
+  {
+   "group": 4,
+   "title": "TinyURL",
+   "payload": "https://tinyurl.com/hxcosplay",
+   "tests": "Shortener, campus poster"
+  },
+  {
+   "group": 4,
+   "title": "X (t.co)",
+   "payload": "https://t.co/shrwR4KCpc",
+   "tests": "Shortener, campus poster"
+  },
+  {
+   "group": 4,
+   "title": "QR Code Generator",
+   "payload": "https://qrco.de/bckjXd",
+   "tests": "QR generator redirect"
+  },
+  {
+   "group": 4,
+   "title": "qr.link",
+   "payload": "https://qr.link/Xh1sS7",
+   "tests": "QR generator redirect"
+  },
+  {
+   "group": 4,
+   "title": "hovqr.to",
+   "payload": "https://hovqr.to/162b8ea4",
+   "tests": "QR generator redirect"
+  },
+  {
+   "group": 4,
+   "title": "Branch app link",
+   "payload": "https://unzb4.app.link/IcGrUcpxrAb",
+   "tests": "Deep link, restaurant packaging"
+  },
+  {
+   "group": 4,
+   "title": "AppsFlyer OneLink",
+   "payload": "https://nikke.onelink.me/cCNP/AX25QRDL?af_qr=true",
+   "tests": "Deep link, event poster"
+  },
+  {
+   "group": 4,
+   "title": "Google Forms short link",
+   "payload": "https://forms.gle/JCk1kB9XPuFZNFxT7",
+   "tests": "Form link, campus poster"
+  },
+  {
+   "group": 4,
+   "title": "Discord invite",
+   "payload": "https://discord.gg/JGEw7fd4K5",
+   "tests": "Invite link, event poster"
+  },
+  {
+   "group": 5,
+   "title": "Open Wi-Fi",
+   "payload": "WIFI:S:Cafe Guest;T:nopass;;",
+   "tests": "Shows the network and warns it is open (sheet v1 #10)"
+  },
+  {
+   "group": 5,
+   "title": "Protected Wi-Fi",
+   "payload": "WIFI:T:WPA;S:CoffeeShop;P:example-pass;;",
+   "tests": "Shows network and security"
+  },
+  {
+   "group": 5,
+   "title": "Phone call",
+   "payload": "tel:+12065550100",
+   "tests": "Shows the number first (sheet v1 #12)"
+  },
+  {
+   "group": 5,
+   "title": "Text message",
+   "payload": "sms:+12065550100?body=Hello",
+   "tests": "Shows the number first"
+  },
+  {
+   "group": 5,
+   "title": "Email",
+   "payload": "mailto:help@example.com?subject=Order%20question",
+   "tests": "Shows the address"
+  },
+  {
+   "group": 5,
+   "title": "Map location",
+   "payload": "geo:47.6553,-122.3035",
+   "tests": "Location (UW campus)"
+  },
+  {
+   "group": 5,
+   "title": "Contact card",
+   "payload": "BEGIN:VCARD\nVERSION:3.0\nFN:Test Person\nTEL:+12065550100\nEND:VCARD",
+   "tests": "vCard"
+  },
+  {
+   "group": 5,
+   "title": "Contact card, short form",
+   "payload": "MECARD:N:Person,Test;TEL:+12065550100;;",
+   "tests": "MeCard"
+  },
+  {
+   "group": 5,
+   "title": "Plain text",
+   "payload": "Table 12 - thank you for visiting!",
+   "tests": "Not a link (sheet v1 #13)"
+  },
+  {
+   "group": 5,
+   "title": "Text with a dot",
+   "payload": "Room 101. Front desk",
+   "tests": "A sentence with a period is not taken for a link"
+  },
+  {
+   "group": 6,
+   "title": "University of Washington",
+   "payload": "https://www.uw.edu/",
+   "tests": "Ordinary page (sheet v1 #01)"
+  },
+  {
+   "group": 6,
+   "title": "No https, no www",
+   "payload": "uw.edu",
+   "tests": "A bare domain is treated as a link"
+  },
+  {
+   "group": 6,
+   "title": "Instagram profile",
+   "payload": "https://www.instagram.com/costco/",
+   "tests": "Social profile (sheet v1 #02)"
+  },
+  {
+   "group": 6,
+   "title": "Tracking parameters",
+   "payload": "https://www.ticketmaster.com/broadway?utm_source=qr&utm_medium=print",
+   "tests": "utm_ tags are not a forward (sheet v1 #03)"
+  },
+  {
+   "group": 6,
+   "title": "Wikipedia",
+   "payload": "https://en.wikipedia.org/wiki/QR_code",
+   "tests": "Ordinary page"
+  },
+  {
+   "group": 6,
+   "title": "National Park Service",
+   "payload": "https://www.nps.gov/olym/index.htm",
+   "tests": "Government page with a file-like path"
+  },
+  {
+   "group": 6,
+   "title": "Netflix title",
+   "payload": "https://www.netflix.com/title/81564905",
+   "tests": "Round 2 harmless link with a number path"
+  },
+  {
+   "group": 6,
+   "title": "Plain http page",
+   "payload": "http://www.anime-expo.org/mobile-app/",
+   "tests": "http adds a note, not a warning (round 2)"
+  },
+  {
+   "group": 6,
+   "title": "Bing",
+   "payload": "https://www.bing.com",
+   "tests": "An early blocklist build wrongly blocked bing.com"
+  },
+  {
+   "group": 6,
+   "title": "Google review page",
+   "payload": "https://search.google.com/local/writereview?placeid=ChIJkTtnrYhskFQRuAW_QTilgLQ",
+   "tests": "Your first brunch recording",
+   "preview": "Signed out: ends on Google's sign-in, Looks safe with a note"
+  },
+  {
+   "group": 6,
+   "title": "Brunch card (g.page)",
+   "payload": "https://g.page/r/CbgFv0E4pYC0EAI/review",
+   "tests": "Google short link not on the frozen list; model 0.57, just under 0.59",
+   "preview": "Looks safe with a Google sign-in note (read from your recording)"
+  },
+  {
+   "group": 6,
+   "title": "Canvas (UW)",
+   "payload": "https://canvas.uw.edu/",
+   "tests": "Campus page that needs a UW sign-in",
+   "preview": "Looks safe, with a UW NetID sign-in note"
+  },
+  {
+   "group": 6,
+   "title": "Google Form (full link)",
+   "payload": "https://docs.google.com/forms/d/e/1FAIpQLSePnnvsj7z7xqjoSbVSoyf2jn7KDiyoBcpLGFTb1sOWDnjwdQ/viewform",
+   "tests": "Campus form; platforms anyone can publish on are a blind spot"
+  },
+  {
+   "group": 6,
+   "title": "GitHub",
+   "payload": "https://github.com/",
+   "tests": "Ordinary page"
+  }
+ ]
+}
