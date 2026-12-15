@@ -1,1 +1,22 @@
+# Everything setup.sh / setup.ps1 downloads (Node.js, Python, caches, Expo sign-in)
+.qrshield/
+
+# Python
+.venv/
+.venv-*/
+__pycache__/
+*.pyc
+
+# Datasets are not committed (see data/README.md); only the hand-collected links and that note are
+data/*
+!data/README.md
+!data/raw/
+data/raw/*
+!data/raw/self_gathered/
+
+# Node / Expo (app/.gitignore covers the rest)
+node_modules/
+.expo/
+
+# macOS
 .DS_Store

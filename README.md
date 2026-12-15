@@ -176,7 +176,7 @@ On Windows use `.venv\Scripts\pip` instead of `.venv/bin/pip`.
 | `models/` | Trained models (`mlp.keras`, logistic regression baseline) and the feature scaler. |
 | `reports/` | Every result table used in the report (inspection, checks, training search, test results, ART). |
 | `test_qr/` | Test codes, the printable test sheet, and the real-phone results (`phone_results/`). |
-| `data/` | Only the hand-collected links (`raw/self_gathered/`). See "Data" below. |
+| `data/` | Only the hand-collected links (`raw/self_gathered/`), which the app's checks use. See `data/README.md` and "Data" below. |
 | `docs/` | Images for this README (QR codes that open Expo Go in the app stores). |
 | `config.json` | Every setting, fixed before the dataset was built. |
 
@@ -203,4 +203,4 @@ PhishTank and OpenPhish feeds contain live phishing links. Section 2 of the repo
 `scripts/fetch_phreshphish.py` downloads PhreshPhish (needs `pip install huggingface_hub`). Place each source in
 `data/raw/<source>/` and run `shasum -a 256 -c data_checksums.sha256` to confirm the files match ours.
 The hand-collected links in `data/raw/self_gathered/` are included because the app's checks use them; they come
-from public posters, event booths, and product packaging.
+from public posters, event booths, and product packaging. `data/README.md` lists what is included where.
