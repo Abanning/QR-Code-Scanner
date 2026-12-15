@@ -55,9 +55,13 @@ try {
   $Root = if ($PSScriptRoot) { $PSScriptRoot } else { $StartDir }
   if (-not (Test-Path (Join-Path $Root 'app\package.json'))) {
     $Dest = Join-Path $env:USERPROFILE 'QR-Code-Scanner'   # your user folder, the same place on every computer
+    # Only reuse a folder this version of the script downloaded (it carries the marker file). Anything else
+    # there (an older test copy, or a folder of yours) is left alone and never run.
+    if ((Test-Path $Dest) -and -not (Test-Path "$Dest\.qrshield\downloaded-by-setup")) {
+      Fail "$Dest already exists, from an earlier download or test, so nothing was changed or run. Delete or rename that folder, then run the command again."
+    }
     if (-not (Test-Path (Join-Path $Dest 'app\package.json'))) {
       Say "Downloading the project into $Dest"
-      if (Test-Path $Dest) { Fail "$Dest already exists but is not the project. Move or rename it, then run the command again." }
       New-Item -ItemType Directory -Force -Path "$Dest\.qrshield\tmp" | Out-Null
       try { Get-File $RepoZip "$Dest\.qrshield\tmp\repo.zip" } catch { Remove-Item -Recurse -Force $Dest; Fail 'The download failed. Check the internet connection and try again.' }
       Unzip "$Dest\.qrshield\tmp\repo.zip" "$Dest\.qrshield\tmp\repo"
@@ -66,7 +70,7 @@ try {
       Remove-Item -Recurse -Force "$Dest\.qrshield\tmp\repo", "$Dest\.qrshield\tmp\repo.zip"
       New-Item -ItemType File -Force -Path "$Dest\.qrshield\downloaded-by-setup" | Out-Null   # lets cleanup offer to delete the whole folder
       Ok 'Project downloaded'
-    }
+    } else { Say "Using the project this script downloaded earlier: $Dest" }
     $Root = $Dest
   }
   Set-Location $Root

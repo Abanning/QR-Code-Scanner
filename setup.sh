@@ -63,13 +63,20 @@ if [ -n "${BASH_SOURCE[0]:-}" ] && [ -f "${BASH_SOURCE[0]}" ]; then HERE="$(cd "
 if [ ! -f "$HERE/app/package.json" ]; then
   # The home folder, not Desktop, Documents, or Downloads: macOS asks extra permission questions for those.
   DEST="$HOME/QR-Code-Scanner"
+  # Only reuse a folder this version of the script downloaded (it carries the marker file). Anything else
+  # there (an older test copy, or a folder of yours) is left alone and never run.
+  if [ -e "$DEST" ] && [ ! -f "$DEST/.qrshield/downloaded-by-setup" ]; then
+    fail "$DEST already exists, from an earlier download or test, so nothing was changed or run.
+    Delete or rename that folder (to delete it: rm -rf ~/QR-Code-Scanner), then run the command again."
+  fi
   if [ ! -f "$DEST/app/package.json" ]; then
     say "Downloading the project into $DEST"
-    [ -e "$DEST" ] && fail "$DEST already exists but is not the project. Move or rename it, then run the command again."
     mkdir -p "$DEST/.qrshield"
     curl -fsSL "$REPO_TARBALL" | tar xz -C "$DEST" --strip-components 1 || { rm -rf "$DEST"; fail "The download failed. Check the internet connection and try again."; }
     : > "$DEST/.qrshield/downloaded-by-setup"   # lets cleanup offer to delete the whole folder
     ok "Project downloaded"
+  else
+    say "Using the project this script downloaded earlier: $DEST"
   fi
   exec bash "$DEST/setup.sh" ${@+"$@"} < /dev/tty
 fi
