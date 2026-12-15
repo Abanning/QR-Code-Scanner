@@ -29,7 +29,13 @@ and when you finish it offers to delete the folder.
 > possible (for example a campus network that keeps devices apart), see "Different networks" below.
 
 ### 1. On the phone
-Install Expo Go, open it, tap the person icon (top right), and sign in with the Expo account.
+Scan the code for your phone with its camera to open Expo Go in the app store, and install it:
+
+| iPhone (App Store) | Android (Google Play) |
+|:---:|:---:|
+| <img src="docs/expo_go_app_store.png" alt="QR code linking to Expo Go on the App Store" width="160"> | <img src="docs/expo_go_google_play.png" alt="QR code linking to Expo Go on Google Play" width="160"> |
+
+Then open Expo Go, tap the person icon (top right), and sign in with the Expo account.
 
 ### 2. On the computer: one command
 macOS or Linux, in Terminal:
