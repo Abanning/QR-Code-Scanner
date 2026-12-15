@@ -1,0 +1,11 @@
+features_attacked,eps_std_units,inputs,evaded,evasion_rate,median_score_after
+all 31 features,0.05,52325,7245,0.1385,0.8444
+all 31 features,0.1,52325,13775,0.2633,0.7425
+all 31 features,0.25,52325,32218,0.6157,0.4614
+all 31 features,0.5,52325,46903,0.8964,0.2074
+all 31 features,1.0,52325,51477,0.9838,0.0268
+path features only,0.05,52325,3623,0.0692,0.8875
+path features only,0.1,52325,6301,0.1204,0.8554
+path features only,0.25,52325,14183,0.2711,0.7406
+path features only,0.5,52325,27667,0.5288,0.5593
+path features only,1.0,52325,36757,0.7025,0.2236
