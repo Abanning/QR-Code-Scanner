@@ -1,0 +1,16 @@
+{
+  "winner": {
+    "model": "mlp_trial_10",
+    "units": 128,
+    "layers": 2,
+    "dropout": 0.2,
+    "lr": 0.003,
+    "batch": 256,
+    "epochs_run": 14,
+    "best_epoch": 11,
+    "val_recall_at_5pct_fa": 0.5938,
+    "threshold": 0.5855575799942017,
+    "seconds": 26
+  },
+  "selection": "validation recall at a false-alarm rate of at most 5%"
+}

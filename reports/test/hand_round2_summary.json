@@ -1,0 +1,158 @@
+{
+  "threshold": 0.5855575799942017,
+  "links_evaluated": 53,
+  "false_alarms": 24,
+  "false_alarm_rate": 0.4528,
+  "ci95": [
+    0.3156,
+    0.5955
+  ],
+  "distinct_registered_domains": 34,
+  "max_links_per_domain": 5,
+  "excluded_duplicate_of_round1": 0,
+  "excluded_seen_in_training": 0,
+  "by_category": {
+    "campus poster": {
+      "links": 23,
+      "flagged": 13
+    },
+    "hardware manual": {
+      "links": 1,
+      "flagged": 1
+    },
+    "public event": {
+      "links": 28,
+      "flagged": 9
+    },
+    "restaurant packaging": {
+      "links": 1,
+      "flagged": 1
+    }
+  },
+  "unseen_domains": {
+    "links": 20,
+    "flagged": 10
+  },
+  "flagged_links": [
+    {
+      "url": "https://t.co/shrwR4KCpc",
+      "category": "campus poster",
+      "score": 0.9990000128746033
+    },
+    {
+      "url": "https://qr.link/Xh1sS7",
+      "category": "campus poster",
+      "score": 0.9980000257492065
+    },
+    {
+      "url": "https://qrcodes.pro/5rucy7",
+      "category": "public event",
+      "score": 0.996999979019165
+    },
+    {
+      "url": "https://forms.gle/HUSWjt4b7yNqJZadA",
+      "category": "campus poster",
+      "score": 0.9959999918937683
+    },
+    {
+      "url": "https://forms.gle/XqRdUierT1KLvffu6",
+      "category": "campus poster",
+      "score": 0.9959999918937683
+    },
+    {
+      "url": "https://forms.gle/JCk1kB9XPuFZNFxT7",
+      "category": "campus poster",
+      "score": 0.9950000047683716
+    },
+    {
+      "url": "https://forms.gle/VhCd83XgEEQCTgCD9",
+      "category": "campus poster",
+      "score": 0.9940000176429749
+    },
+    {
+      "url": "https://qr-codes.io/gd3q3E",
+      "category": "campus poster",
+      "score": 0.9940000176429749
+    },
+    {
+      "url": "https://forms.gle/W7DgmUT8FqSzNi9K8",
+      "category": "campus poster",
+      "score": 0.9929999709129333
+    },
+    {
+      "url": "https://bit.ly/4iolti8?r=qr",
+      "category": "public event",
+      "score": 0.9919999837875366
+    },
+    {
+      "url": "https://bit.ly/4iFA4Wa?r=qr",
+      "category": "public event",
+      "score": 0.9919999837875366
+    },
+    {
+      "url": "https://tinyurl.com/5fwhr73r",
+      "category": "campus poster",
+      "score": 0.9919999837875366
+    },
+    {
+      "url": "https://qrco.de/bg26Lf",
+      "category": "public event",
+      "score": 0.9879999756813049
+    },
+    {
+      "url": "https://discord.gg/JGEw7fd4K5",
+      "category": "public event",
+      "score": 0.9800000190734863
+    },
+    {
+      "url": "https://eepurl.com/c1z3Y5",
+      "category": "campus poster",
+      "score": 0.9570000171661377
+    },
+    {
+      "url": "https://discord.gg/cjJ5hesT",
+      "category": "campus poster",
+      "score": 0.9559999704360962
+    },
+    {
+      "url": "https://discord.gg/uxnc7XvgcF",
+      "category": "campus poster",
+      "score": 0.9539999961853027
+    },
+    {
+      "url": "https://discord.gg/qvPed9WNGE",
+      "category": "campus poster",
+      "score": 0.9490000009536743
+    },
+    {
+      "url": "https://unzb4.app.link/IcGrUcpxrAb",
+      "category": "restaurant packaging",
+      "score": 0.9129999876022339
+    },
+    {
+      "url": "https://hovqr.to/162b8ea4",
+      "category": "public event",
+      "score": 0.8809999823570251
+    },
+    {
+      "url": "https://nikke.onelink.me/cCNP/AX25QRDL?af_qr=true",
+      "category": "public event",
+      "score": 0.6899999976158142
+    },
+    {
+      "url": "https://support.sennheiser-hearing.com/hc/articles/34240322813341-Momentum-5-Wireless",
+      "category": "hardware manual",
+      "score": 0.6690000295639038
+    },
+    {
+      "url": "https://shop.sega.com",
+      "category": "public event",
+      "score": 0.6269999742507935
+    },
+    {
+      "url": "https://www.youtube.com/channel/UCqwh9TN9F1zoHQxHl5bqHTg",
+      "category": "public event",
+      "score": 0.6010000109672546
+    }
+  ]
+}

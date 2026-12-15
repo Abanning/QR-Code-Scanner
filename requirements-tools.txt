@@ -1,0 +1,3 @@
+# Small tools for the Safe preview test pages and their QR images (scripts/preview_test_server.py, used by the quick demo).
+# scripts/phone_test.py needs only the standard library. The full pipeline is in requirements.txt.
+qrcode[pil]==8.2
