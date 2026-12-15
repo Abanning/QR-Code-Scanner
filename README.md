@@ -31,11 +31,11 @@ and when you finish it offers to delete the folder.
 ### 1. On the phone
 Scan the code for your phone with its camera to open Expo Go in the app store, and install it:
 
-| iPhone (App Store) | Android (Google Play) |
+| iPhone (App Store)                   |                   Android (Google Play) |
 |:---:|:---:|
-| <img src="docs/expo_go_app_store.png" alt="QR code linking to Expo Go on the App Store" width="160"> | <img src="docs/expo_go_google_play.png" alt="QR code linking to Expo Go on Google Play" width="160"> |
+| <img src="docs/expo_go_app_store.png" alt="QR code linking to Expo Go on the App Store" width="160">                   |                   <img src="docs/expo_go_google_play.png" alt="QR code linking to Expo Go on Google Play" width="160"> |
 
-Then open Expo Go, tap the person icon (top right), and sign in with the Expo account.
+Then open Expo Go, tap the account or log-in icon (top right), and sign in with the Expo account you created or was provided to you. If you are using a provided account, you may need to tap "Continue with password" to open the password field.
 
 ### 2. On the computer: one command
 macOS or Linux, in Terminal:
@@ -49,6 +49,16 @@ Windows, in PowerShell:
 ```powershell
 & ([scriptblock]::Create((irm https://raw.githubusercontent.com/Abanning/QR-Code-Scanner/main/setup.ps1)))
 ```
+
+The downloads will start immediately, then some verification tests will happen to ensure everything got downloaded correctly.
+
+You may experience some windows pop up in your default browser. First, it will prompt you to sign in to Expo if you are not signed in currently. If you are using a provided account, you may need to click "Continue with password" to reveal the password field, like with the app. After signing in to Expo and clicking Approve on the permissions request, you may safely close the browser window and return to the terminal or PowerShell window.
+
+At this point, the app will be waiting for your response in the terminal, asking you if you would like to begin the automatic test page and which device type you are using (iOS/Android). After you input your response, the app will launch, presenting a QR code in the terminal. After the Expo Go app is installed and signed in on the phone, you can scan this QR code presented in the terminal to open the QR Shield app. 
+
+If you answered "y" to running the automatic test, your default browser will launch again, running a locally-hosted webpage with example QR codes to scan and an interactive UI.
+
+If you are prompted by your system to install Python Command Line tools at any point during this process, you may ignore the pop up until your tests are complete and press Cancel. This app is fully packaged in its download folder, and this is a bug we are still working to correct. It functions fine without installing python command line tools.
 
 This creates a `QR-Code-Scanner` folder in the folder you run it from. If you downloaded the project yourself
 (for example from Google Drive), run this inside it instead: `bash setup.sh` (macOS or Linux) or
