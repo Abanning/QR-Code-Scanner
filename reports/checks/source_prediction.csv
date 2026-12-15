@@ -1,3 +1,0 @@
-class,sources,accuracy,majority_baseline,top_features
-0,"['phreshphish', 'kaggle_urls', 'phiusiil', 'urlphish']",0.673,0.374,"{'path_length': 0.221, 'is_homepage': 0.069, 'path_ext_page': 0.031, 'path_dot_count': 0.02, 'subdomain_depth': 0.02}"
-1,"['kaggle_urls', 'phiusiil', 'phreshphish', 'legitphish', 'urlphish', 'phishtank']",0.728,0.429,"{'path_longest_token': 0.095, 'path_entropy': 0.054, 'host_is_ip': 0.051, 'host_digit_ratio': 0.03, 'host_length': 0.027}"
